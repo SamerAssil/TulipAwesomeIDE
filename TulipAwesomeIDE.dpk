@@ -1,0 +1,56 @@
+package TulipAwesomeIDE;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS ON}
+{$RANGECHECKS ON}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  vcl,
+  designide,
+  Skia.Package.RTL,
+  Skia.Package.VCL;
+
+contains
+  Tulip.AwesomeIDE.Common in 'Tulip.AwesomeIDE.Common.pas',
+  Tulip.AwesomeIDE.SmoothCaret in 'Tulip.AwesomeIDE.SmoothCaret.pas',
+  Tulip.AwesomeIDE.OptionsFrame in 'Tulip.AwesomeIDE.OptionsFrame.pas' {TulipAwesomeIDEOptionsFrame: TFrame},
+  Tulip.AwesomeIDE.Options in 'Tulip.AwesomeIDE.Options.pas',
+  Tulip.AwesomeIDE.JumpBeacon in 'Tulip.AwesomeIDE.JumpBeacon.pas',
+  Tulip.AwesomeIDE.JumpBeaconFrame in 'Tulip.AwesomeIDE.JumpBeaconFrame.pas' {TulipJumpBeaconFrame: TFrame},
+  Tulip.AwesomeIDE.CopyFlash in 'Tulip.AwesomeIDE.CopyFlash.pas',
+  Tulip.AwesomeIDE.CopyFlashFrame in 'Tulip.AwesomeIDE.CopyFlashFrame.pas' {TulipCopyFlashFrame: TFrame},
+  Tulip.AwesomeIDE.GlidingLine in 'Tulip.AwesomeIDE.GlidingLine.pas',
+  Tulip.AwesomeIDE.GlidingLineFrame in 'Tulip.AwesomeIDE.GlidingLineFrame.pas' {TulipGlidingLineFrame: TFrame},
+  Tulip.AwesomeIDE.ToastForm in 'Tulip.AwesomeIDE.ToastForm.pas' {TulipToastForm: TForm},
+  Tulip.AwesomeIDE.Toasts in 'Tulip.AwesomeIDE.Toasts.pas',
+  Tulip.AwesomeIDE.ToastsFrame in 'Tulip.AwesomeIDE.ToastsFrame.pas' {TulipToastsFrame: TFrame},
+  Tulip.AwesomeIDE.TypingFire in 'Tulip.AwesomeIDE.TypingFire.pas',
+  Tulip.AwesomeIDE.TypingFireFrame in 'Tulip.AwesomeIDE.TypingFireFrame.pas' {TulipTypingFireFrame: TFrame},
+  Tulip.AwesomeIDE.PreviewFrame in 'Tulip.AwesomeIDE.PreviewFrame.pas' {TulipPreviewFrame: TFrame},
+  Tulip.AwesomeIDE.Wizard in 'Tulip.AwesomeIDE.Wizard.pas';
+
+end.
