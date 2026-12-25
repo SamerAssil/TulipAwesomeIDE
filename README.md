@@ -9,7 +9,7 @@
 **A Modern Visual & UX Enhancement Suite for the Delphi / RAD Studio IDE**
 
 [![Version](https://img.shields.io/badge/Version-0.3.0--beta-FFA000)](https://github.com/SamerAssil/TulipAwesomeIDE)
-[![Delphi](https://img.shields.io/badge/Delphi-12%2B%20%2F%2013-E32227?logo=delphi&logoColor=white)](https://www.embarcadero.com/products/delphi)
+[![Delphi](https://img.shields.io/badge/Delphi-12%2B%20%2F%2013.x-E32227?logo=delphi&logoColor=white)](https://www.embarcadero.com/products/delphi)
 [![Requires](https://img.shields.io/badge/Requires-TulipFluentMotion--vcl-FF6F00)](https://github.com/SamerAssil/TulipFluentMotion-vcl)
 [![Skia](https://img.shields.io/badge/Renderer-Skia-4285F4)](https://skia.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](#requirements)
