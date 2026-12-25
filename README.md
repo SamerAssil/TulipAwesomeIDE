@@ -2,7 +2,7 @@
 
 <a id="english"></a>
 
-![TulipAwesomeIDE Banner](assets/banner.png)
+
 
 # TulipAwesomeIDE `v0.3.0-beta`
 
@@ -14,6 +14,14 @@
 [![Skia](https://img.shields.io/badge/Renderer-Skia-4285F4)](https://skia.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](#requirements)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg)](https://opensource.org/licenses/MPL-2.0)
+
+
+https://github.com/user-attachments/assets/2e39768e-6d26-4dce-9e19-fc1cd948fdb6
+
+<br />
+<br />
+<br />
+
 
 🌐 **English** | **[العربية](#arabic)**
 
