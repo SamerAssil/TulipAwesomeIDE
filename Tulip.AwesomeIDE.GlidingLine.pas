@@ -74,6 +74,10 @@ type
     procedure HandleEditorPaintLine(const Rect: TRect; const Stage: TPaintLineStage;
       const BeforeEvent: Boolean; var AllowDefaultPainting: Boolean;
       const Context: INTACodeEditorPaintContext);
+    procedure HandleEditorPaintText(const Rect: TRect; const ColNum: SmallInt;
+      const Text: string; const SyntaxCode: TOTASyntaxCode;
+      const Hilight, BeforeEvent: Boolean; var AllowDefaultPainting: Boolean;
+      const Context: INTACodeEditorPaintContext);
     procedure HandleCaretMoved(AEditor: TWinControl; const AX, AY: Integer);
     procedure OnPollTimer(Sender: TObject);
     procedure AttachEditor(AEditor: TWinControl; const AY: Integer);
@@ -135,12 +139,12 @@ end;
 
 function TTulipGlidingLineNotifier.AllowedEvents: TCodeEditorEvents;
 begin
-  Result := [cevWindowEvents, cevPaintLineEvents];
+  Result := [cevWindowEvents, cevPaintLineEvents, cevPaintTextEvents];
 end;
 
 function TTulipGlidingLineNotifier.AllowedLineStages: TPaintLineStages;
 begin
-  Result := [plsBackground];
+  Result := [plsBackground, plsEndPaint];
 end;
 
 { TTulipGlidingLineManager }
@@ -361,6 +365,7 @@ begin
     Notifier.OnEditorScrolled := HandleEditorScrolled;
     Notifier.OnEditorResized := HandleEditorResized;
     Notifier.OnEditorPaintLine := HandleEditorPaintLine;
+    Notifier.OnEditorPaintText := HandleEditorPaintText;
     FNotifierIndex := EditorServices.AddEditorEventsNotifier(Notifier);
   end;
 end;
@@ -407,12 +412,12 @@ var
   CodeR, BarRect, OverlapRect, AccentRect: TRect;
   OffsetY, BarTop, BarBottom: Integer;
   HasOverlap: Boolean;
-  BgCol, EffectiveCol, FillCol, AccentCol: TColor;
+  BgCol, EffectiveCol, FillCol: TColor;
   OldStyle: TBrushStyle;
   OldColor: TColor;
   Alpha, AccentAlpha: Single;
 begin
-  if (not FEnabled) or (Stage <> plsBackground) or
+  if (not FEnabled) or (not (Stage in [plsBackground, plsEndPaint])) or
      (not Assigned(FLastEditor)) or (not Assigned(Context)) or
      (Context.EditControl <> FLastEditor) or
      (not Assigned(Context.Canvas)) or (not Assigned(Context.LineState)) then
@@ -440,10 +445,16 @@ begin
   Alpha := FOpacity / 100.0;
   AccentAlpha := Min(1.0, Max(0.55, Alpha * 3.0));
 
-  if FMode = glmAccentBarOnly then
+  LineStates := Context.LineState.State;
+
+  if Stage = plsEndPaint then
   begin
-    // Paint the 3px accent bar AFTER default background so IDE line highlight remains intact
-    if (not BeforeEvent) and HasOverlap then
+    // Draw the 3px accent bar after text painting so leading whitespace tokens cannot erase it.
+    if (not BeforeEvent) and HasOverlap and
+       ((FMode = glmAccentBarOnly) or FShowAccentBar) and
+       (not ((eleExecution in LineStates) or
+             (eleBreakpoint in LineStates) or
+             (eleErrorLine in LineStates))) then
     begin
       OldStyle := Context.Canvas.Brush.Style;
       OldColor := Context.Canvas.Brush.Color;
@@ -461,12 +472,14 @@ begin
     Exit;
   end;
 
+  if FMode = glmAccentBarOnly then
+    Exit;
+
   // glmFullLine: paint natively in plsBackground (BeforeEvent) behind text —
   // never clipped by caret invalidations and never erased by direct DC text draws.
   if not BeforeEvent then
     Exit;
 
-  LineStates := Context.LineState.State;
   // Keep debugger execution lines, breakpoints, and error lines completely intact.
   if (eleExecution in LineStates) or
      (eleBreakpoint in LineStates) or
@@ -488,20 +501,77 @@ begin
         FillCol := BlendColors(BgCol, EffectiveCol, Alpha);
         Context.Canvas.Brush.Color := FillCol;
         Context.Canvas.FillRect(OverlapRect);
-
-        if FShowAccentBar then
-        begin
-          AccentCol := BlendColors(BgCol, EffectiveCol, AccentAlpha);
-          AccentRect := TRect.Create(OverlapRect.Left, OverlapRect.Top,
-            Min(OverlapRect.Right, OverlapRect.Left + 3), OverlapRect.Bottom);
-          Context.Canvas.Brush.Color := AccentCol;
-          Context.Canvas.FillRect(AccentRect);
-        end;
       end;
     finally
       Context.Canvas.Brush.Style := OldStyle;
       Context.Canvas.Brush.Color := OldColor;
     end;
+  end;
+end;
+
+procedure TTulipGlidingLineManager.HandleEditorPaintText(const Rect: TRect;
+  const ColNum: SmallInt; const Text: string; const SyntaxCode: TOTASyntaxCode;
+  const Hilight, BeforeEvent: Boolean; var AllowDefaultPainting: Boolean;
+  const Context: INTACodeEditorPaintContext);
+var
+  LineStates: TCodeEditorLineStates;
+  CodeR, BarRect, OverlapRect: TRect;
+  OffsetY, BarTop, BarBottom: Integer;
+  BgCol, TokenBg, FillCol: TColor;
+  Alpha: Single;
+begin
+  if (not FEnabled) or (FMode <> glmFullLine) or (not BeforeEvent) or Hilight or
+     (not Assigned(FLastEditor)) or (not Assigned(Context)) or
+     (Context.EditControl <> FLastEditor) or
+     (not Assigned(Context.Canvas)) or (not Assigned(Context.LineState)) then
+    Exit;
+
+  LineStates := Context.LineState.State;
+  if (eleExecution in LineStates) or
+     (eleBreakpoint in LineStates) or
+     (eleErrorLine in LineStates) then
+    Exit;
+
+  if FCachedBgColor = clNone then
+    RefreshThemeColors;
+  if FCachedBgColor <> clNone then
+    BgCol := FCachedBgColor
+  else
+    BgCol := ColorToRGB(clWindow);
+
+  // Preserve custom token backgrounds (e.g., search matches, sync-edit, marked blocks).
+  TokenBg := ColorToRGB(Context.Canvas.Brush.Color);
+  if (Context.Canvas.Brush.Color <> clNone) and
+     (Context.Canvas.Brush.Color <> clDefault) and
+     (TokenBg <> BgCol) and
+     ((not FHasThemeHighlight) or (TokenBg <> FCachedThemeHighlightColor)) then
+    Exit;
+
+  CodeR := Context.LineState.CodeRect;
+  if CodeR.Height > 0 then
+    OffsetY := Rect.Top - CodeR.Top
+  else
+    OffsetY := 0;
+
+  BarTop := Round(FCurrentY) + OffsetY;
+  BarBottom := BarTop + Max(10, FCachedLineHeight);
+  BarRect := TRect.Create(Rect.Left, BarTop, Rect.Right, BarBottom);
+
+  if IntersectRect(OverlapRect, Rect, BarRect) then
+  begin
+    Alpha := FOpacity / 100.0;
+    FillCol := BlendColors(BgCol, ResolveEffectiveColor, Alpha);
+    if (OverlapRect.Height * 2) >= Rect.Height then
+      Context.Canvas.Brush.Color := FillCol
+    else
+      Context.Canvas.Brush.Color := BgCol;
+    Context.Canvas.Brush.Style := bsClear;
+  end
+  else if eleLineHighlight in LineStates then
+  begin
+    // While the gliding bar is away from the IDE's current line, keep token bg clean.
+    Context.Canvas.Brush.Color := BgCol;
+    Context.Canvas.Brush.Style := bsClear;
   end;
 end;
 
@@ -570,7 +640,8 @@ begin
   if Assigned(PrevEd) and (PrevEd <> AEditor) then
     InvalidateBand(PrevEd, PrevY, PrevY);
 
-  GetEditorLineMetrics(AEditor, AY, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine);
+  if not GetEditorLineMetrics(AEditor, AY, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine) then
+    Exit;
   FCachedLineHeight := LineH;
   FCurrentY := LineTop;
   FTargetY := LineTop;
@@ -609,7 +680,8 @@ begin
     Exit;
   end;
 
-  GetEditorLineMetrics(AEditor, AY, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine);
+  if not GetEditorLineMetrics(AEditor, AY, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine) then
+    Exit;
 
   if LineH <> FCachedLineHeight then
   begin
@@ -650,7 +722,7 @@ begin
     Exit;
   end;
 
-  if GetCaretPos(Pt) then
+  if Editor.HandleAllocated and (GetFocus = Editor.Handle) and GetCaretPos(Pt) then
     HandleCaretMoved(Editor, Pt.X, Pt.Y);
 end;
 

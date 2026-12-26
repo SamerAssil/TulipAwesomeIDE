@@ -304,7 +304,8 @@ begin
   if not FEnabled or not Assigned(AEditor) then
     Exit;
 
-  GetEditorLineMetrics(AEditor, AY, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine);
+  if not GetEditorLineMetrics(AEditor, AY, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine) then
+    Exit;
 
   if AEditor <> FLastEditor then
   begin
@@ -357,7 +358,7 @@ begin
     Exit;
   end;
 
-  if GetCaretPos(Pt) then
+  if Editor.HandleAllocated and (GetFocus = Editor.Handle) and GetCaretPos(Pt) then
     HandleCaretMoved(Editor, Pt.X, Pt.Y);
 end;
 

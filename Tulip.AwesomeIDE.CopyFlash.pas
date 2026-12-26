@@ -290,7 +290,8 @@ begin
   if not GetCaretPos(Pt) then
     Exit;
 
-  GetEditorLineMetrics(AEditor, Pt.Y, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine);
+  if not GetEditorLineMetrics(AEditor, Pt.Y, LineTop, LineH, LineEndX, CodeLeft, CodeRight, LogicalLine) then
+    Exit;
   if FLastEditor <> AEditor then
   begin
     if Assigned(FLastEditor) then

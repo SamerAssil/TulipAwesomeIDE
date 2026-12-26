@@ -253,6 +253,7 @@ var
   State: INTACodeEditorState;
   LineState: INTACodeEditorLineState;
   VisLine: Integer;
+  SampleY: Int64;
   CodeR, TextR: TRect;
 begin
   Result := False;
@@ -277,8 +278,11 @@ begin
       if State.CharHeight > 0 then
         ALineHeight := Max(10, State.CharHeight);
       ACodeLeft := Max(0, State.CodeLeftEdge);
-      VisLine := State.LineFromY(ACaretY + (ALineHeight div 2), True);
-      ALogicalLine := State.LineFromY(ACaretY + (ALineHeight div 2), False);
+      SampleY := Int64(ACaretY) + (ALineHeight div 2);
+      if (SampleY < Low(SmallInt)) or (SampleY > High(SmallInt)) then
+        Exit;
+      VisLine := State.LineFromY(SmallInt(SampleY), True);
+      ALogicalLine := State.LineFromY(SmallInt(SampleY), False);
       if VisLine >= 0 then
       begin
         LineState := State.LineState[VisLine];
