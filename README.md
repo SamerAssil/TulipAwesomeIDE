@@ -10,7 +10,7 @@
 
 [![Version](https://img.shields.io/badge/Version-0.3.0--beta-FFA000)](https://github.com/SamerAssil/TulipAwesomeIDE)
 [![Delphi](https://img.shields.io/badge/Delphi-12%2B%20%2F%2013.x-E32227?logo=delphi&logoColor=white)](https://www.embarcadero.com/products/delphi)
-[![Requires](https://img.shields.io/badge/Requires-TulipFluentMotion--vcl-FF6F00)](https://github.com/SamerAssil/TulipFluentMotion-vcl)
+[![Requires](https://img.shields.io/badge/Requires-TulipFluentMotion--vcl%20%3E%3D%201.0.1-FF6F00)](https://github.com/SamerAssil/TulipFluentMotion-vcl)
 [![Skia](https://img.shields.io/badge/Renderer-Skia-4285F4)](https://skia.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](#requirements)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg)](https://opensource.org/licenses/MPL-2.0)
@@ -37,7 +37,7 @@ https://github.com/user-attachments/assets/2e39768e-6d26-4dce-9e19-fc1cd948fdb6
 > **Beta Software & Disclaimer:** **TulipAwesomeIDE** is currently in **Beta** and under active development. Because it runs as a design-time RAD Studio IDE plugin (`.bpl`) and hooks directly into the code editor rendering pipeline, visual glitches, unexpected behavior, or IDE instability may occur. **Use at your own risk** — this software is provided **"AS IS"** without warranty of any kind. See [Beta Status & Disclaimer](#beta-status--disclaimer) below.
 
 > [!IMPORTANT]
-> **Required Dependency:** **TulipAwesomeIDE** is powered directly by **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl)** (`TFluentMotionEngine`, `TFluentMotionFormDriver`, `TControl.Motion`). You **must** download and add `TulipFluentMotion-vcl` to your Delphi Library Path before building and installing this plugin. See [Installation](#installation) below.
+> **Required Dependency (`>= v1.0.1`):** **TulipAwesomeIDE** requires **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) `v1.0.1` or newer** built as a shared runtime package (`TulipFluentMotionVCL`). **Older versions (`< v1.0.1`) are not supported** and will fail to compile or crash at runtime (`EThread` on VSync thread startup). If you already have `TulipFluentMotion-vcl` installed, update it to **`v1.0.1+`** and rebuild `Packages\TulipFluentMotionVCL.dproj` first. See [Installation](#installation) below.
 
 ---
 
@@ -78,7 +78,7 @@ https://github.com/user-attachments/assets/2e39768e-6d26-4dce-9e19-fc1cd948fdb6
 
 ## 📋 Requirements
 
-- **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl)** *(Required)* — Fluent VCL animation & motion engine.
+- **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) `v1.0.1` or newer** *(Required — shared runtime package `TulipFluentMotionVCL`)* — Fluent VCL animation & motion engine.
 - **Delphi / RAD Studio 12 Athens or newer** (uses `ToolsAPI.Editor` and built-in `Skia.Package.RTL` / `Skia.Package.VCL`).
 - **Windows**.
 
@@ -86,14 +86,14 @@ https://github.com/user-attachments/assets/2e39768e-6d26-4dce-9e19-fc1cd948fdb6
 
 ## 🛠️ Installation
 
-### Step 1 — Install `TulipFluentMotion-vcl` (Required)
-1. Clone or download **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl)**:
+### Step 1 — Install & Build `TulipFluentMotion-vcl` (`>= v1.0.1`, Required)
+1. Clone or download **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) `v1.0.1` or newer** (if you already cloned it earlier, run `git pull` to update to at least `v1.0.1`):
    ```bash
    git clone https://github.com/SamerAssil/TulipFluentMotion-vcl.git
    ```
-2. In **RAD Studio / Delphi**, go to **Tools → Options → Language → Delphi → Library → Library Path** and add:
-   - `<path-to-TulipFluentMotion-vcl>\Source`
-   - `<path-to-TulipFluentMotion-vcl>\Source\Effects`
+2. Open `Packages\TulipFluentMotionVCL.dproj` in **RAD Studio / Delphi**.
+3. Select the target platform matching your IDE architecture (`Win32` for the 32-bit IDE, or `Win64` for the 64-bit IDE) and click **Build** (this generates the shared `TulipFluentMotionVCL*.bpl` / `.dcp` runtime package).
+4. *(Optional, for source navigation)* Add `<path-to-TulipFluentMotion-vcl>\Source` and `<path-to-TulipFluentMotion-vcl>\Source\Effects` to **Tools → Options → Language → Delphi → Library → Library Path**.
 
 ### Step 2 — Build & Install `TulipAwesomeIDE`
 1. Clone or download this repository:
@@ -169,7 +169,7 @@ If **TulipAwesomeIDE** makes your daily Delphi coding experience smoother and mo
 > **نسخة تجريبية (Beta) وإخلاء مسؤولية:** إضافة **TulipAwesomeIDE** لا تزال في مرحلة **Beta** وقيد التطوير النشط. ونظراً لأنها تعمل كإضافة داخل بيئة تطوير RAD Studio (`.bpl`) وتتفاعل مباشرة مع محرر الأكواد والرسم، فقد تحدث أحياناً مشاكل بصرية أو سلوك غير متوقع أو عدم استقرار في الـ IDE. **الاستخدام على مسؤوليتك الشخصية بالكامل** — تُقدَّم هذه الإضافة **"كما هي" (`AS IS`)** دون أي ضمانات. راجع قسم [النسخة التجريبية وإخلاء المسؤولية](#beta-disclaimer-ar) أدناه.
 
 > [!IMPORTANT]
-> **متطلب أساسي:** تعتمد إضافة **TulipAwesomeIDE** بشكل مباشر على مكتبة **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl)**. **يجب** تحميل وإضافة مسارات `TulipFluentMotion-vcl` في بيئة Delphi أولاً قبل بناء وتثبيت هذه الإضافة.
+> **متطلب أساسي (`v1.0.1` أو أحدث):** تعتمد إضافة **TulipAwesomeIDE** على الحزمة المشتركة **`TulipFluentMotionVCL`** من مكتبة **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) بالإصدار `v1.0.1` أو أحدث**. **الإصدارات الأقدم من `v1.0.1` غير مدعومة** وستؤدي إلى فشل البناء أو خطأ وقت التشغيل (`EThread`). إذا كانت لديك نسخة قديمة من المكتبة، **يجب تحديثها إلى `v1.0.1` فما فوق** وإعادة بناء `Packages\TulipFluentMotionVCL.dproj` أولاً قبل بناء هذه الإضافة.
 
 ---
 
@@ -196,7 +196,7 @@ If **TulipAwesomeIDE** makes your daily Delphi coding experience smoother and mo
 
 ## 📋 المتطلبات
 
-- **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl)** *(إلزامي)* — محرك الحركات والمؤثرات لـ VCL.
+- **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) الإصدار `v1.0.1` أو أحدث** *(إلزامي — الحزمة المشتركة `TulipFluentMotionVCL`)* — محرك الحركات والمؤثرات لـ VCL.
 - **Delphi / RAD Studio 12 Athens أو أحدث** (تعتمد على `ToolsAPI.Editor` و `Skia.Package.RTL` / `Skia.Package.VCL`).
 - **نظام Windows**.
 
@@ -204,14 +204,14 @@ If **TulipAwesomeIDE** makes your daily Delphi coding experience smoother and mo
 
 ## 🛠️ التثبيت
 
-### الخطوة 1 — تثبيت `TulipFluentMotion-vcl` (مطلوب)
-1. قم بنسخ أو تحميل مكتبة **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl)**:
+### الخطوة 1 — تثبيت وبناء `TulipFluentMotion-vcl` (`v1.0.1` أو أحدث — مطلوب)
+1. قم بنسخ أو تحميل مكتبة **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) بالإصدار `v1.0.1` أو أحدث** (وإذا كانت محمّلة مسبقاً لديك، نفّذ `git pull` لتحديثها إلى `v1.0.1` على الأقل):
    ```bash
    git clone https://github.com/SamerAssil/TulipFluentMotion-vcl.git
    ```
-2. داخل **RAD Studio / Delphi**، افتح **Tools → Options → Language → Delphi → Library → Library Path** وأضف المسارين:
-   - `<path-to-TulipFluentMotion-vcl>\Source`
-   - `<path-to-TulipFluentMotion-vcl>\Source\Effects`
+2. افتح الحزمة `Packages\TulipFluentMotionVCL.dproj` في **RAD Studio / Delphi**.
+3. اختر المنصة المطابقة لنسخة الـ IDE لديك (`Win32` أو `Win64`) ثم اضغط **Build** لبناء الحزمة المشتركة (`TulipFluentMotionVCL*.bpl` / `.dcp`).
+4. *(اختياري لتسهيل تصفح الكود)* أضف المسارين `<path-to-TulipFluentMotion-vcl>\Source` و `<path-to-TulipFluentMotion-vcl>\Source\Effects` في **Tools → Options → Language → Delphi → Library → Library Path**.
 
 ### الخطوة 2 — بناء وتثبيت `TulipAwesomeIDE`
 1. قم بنسخ أو تحميل هذا المستودع:
