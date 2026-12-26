@@ -37,7 +37,7 @@ https://github.com/user-attachments/assets/2e39768e-6d26-4dce-9e19-fc1cd948fdb6
 > **Beta Software & Disclaimer:** **TulipAwesomeIDE** is currently in **Beta** and under active development. Because it runs as a design-time RAD Studio IDE plugin (`.bpl`) and hooks directly into the code editor rendering pipeline, visual glitches, unexpected behavior, or IDE instability may occur. **Use at your own risk** — this software is provided **"AS IS"** without warranty of any kind. See [Beta Status & Disclaimer](#beta-status--disclaimer) below.
 
 > [!IMPORTANT]
-> **Required Dependency (`>= v1.0.1`):** **TulipAwesomeIDE** requires **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) `v1.0.1` or newer** built as a shared runtime package (`TulipFluentMotionVCL`). **Older versions (`< v1.0.1`) are not supported** and will fail to compile or crash at runtime (`EThread` on VSync thread startup). If you already have `TulipFluentMotion-vcl` installed, update it to **`v1.0.1+`** and rebuild `Packages\TulipFluentMotionVCL.dproj` first. See [Installation](#installation) below.
+> **Required Dependency (`>= v1.0.1`):** **TulipAwesomeIDE** requires **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) `v1.0.1` or newer** built as a shared runtime package (`TulipFluentMotionVCL`). **Older versions (`< v1.0.1`) are not supported** and will be rejected at compile time or load time with an update prompt. If you already have `TulipFluentMotion-vcl` installed, update it to **`v1.0.1+`** and rebuild `Packages\TulipFluentMotionVCL.dproj` first. See [Installation](#installation) below.
 
 ---
 
@@ -169,7 +169,7 @@ If **TulipAwesomeIDE** makes your daily Delphi coding experience smoother and mo
 > **نسخة تجريبية (Beta) وإخلاء مسؤولية:** إضافة **TulipAwesomeIDE** لا تزال في مرحلة **Beta** وقيد التطوير النشط. ونظراً لأنها تعمل كإضافة داخل بيئة تطوير RAD Studio (`.bpl`) وتتفاعل مباشرة مع محرر الأكواد والرسم، فقد تحدث أحياناً مشاكل بصرية أو سلوك غير متوقع أو عدم استقرار في الـ IDE. **الاستخدام على مسؤوليتك الشخصية بالكامل** — تُقدَّم هذه الإضافة **"كما هي" (`AS IS`)** دون أي ضمانات. راجع قسم [النسخة التجريبية وإخلاء المسؤولية](#beta-disclaimer-ar) أدناه.
 
 > [!IMPORTANT]
-> **متطلب أساسي (`v1.0.1` أو أحدث):** تعتمد إضافة **TulipAwesomeIDE** على الحزمة المشتركة **`TulipFluentMotionVCL`** من مكتبة **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) بالإصدار `v1.0.1` أو أحدث**. **الإصدارات الأقدم من `v1.0.1` غير مدعومة** وستؤدي إلى فشل البناء أو خطأ وقت التشغيل (`EThread`). إذا كانت لديك نسخة قديمة من المكتبة، **يجب تحديثها إلى `v1.0.1` فما فوق** وإعادة بناء `Packages\TulipFluentMotionVCL.dproj` أولاً قبل بناء هذه الإضافة.
+> **متطلب أساسي (`v1.0.1` أو أحدث):** تعتمد إضافة **TulipAwesomeIDE** على الحزمة المشتركة **`TulipFluentMotionVCL`** من مكتبة **[TulipFluentMotion-vcl](https://github.com/SamerAssil/TulipFluentMotion-vcl) بالإصدار `v1.0.1` أو أحدث**. **الإصدارات الأقدم من `v1.0.1` غير مدعومة** وسيتم إيقاف البناء أو التحميل تلقائياً مع رسالة تنبيه تطلب التحديث. إذا كانت لديك نسخة قديمة من المكتبة، **يجب تحديثها إلى `v1.0.1` فما فوق** وإعادة بناء `Packages\TulipFluentMotionVCL.dproj` أولاً قبل بناء هذه الإضافة.
 
 ---
 

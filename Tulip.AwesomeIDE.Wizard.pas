@@ -14,7 +14,10 @@ uses
   System.SysUtils,
   System.Classes,
   System.Generics.Collections,
+  Winapi.Windows,
+  Vcl.Dialogs,
   ToolsAPI,
+  Tulip.FluentMotion.VCL.Engine,
   Tulip.AwesomeIDE.Common,
   Tulip.AwesomeIDE.SmoothCaret,
   Tulip.AwesomeIDE.Options,
@@ -59,8 +62,54 @@ procedure Register;
 
 implementation
 
+{$IF (not Declared(TULIP_FLUENT_MOTION_VCL_API_VERSION)) or (TULIP_FLUENT_MOTION_VCL_API_VERSION < 10001)}
+  {$MESSAGE FATAL 'TulipAwesomeIDE requires TulipFluentMotion-vcl v1.0.1 or newer. Please update TulipFluentMotion-vcl and rebuild TulipFluentMotionVCL.dproj first.'}
+{$IFEND}
+
+const
+  REQUIRED_FLUENT_MOTION_API_VERSION = 10001; // v1.0.1+
+
+function CheckFluentMotionRuntimeVersion: Boolean;
+type
+  TGetApiVersionFunc = function: Integer; stdcall;
+var
+  LMod: HMODULE;
+  LGetApiVersion: TGetApiVersionFunc;
+  LMsgServices: IOTAMessageServices;
+  LNotice: string;
+begin
+  Result := False;
+  try
+    LMod := FindClassHInstance(TFluentMotionEngine);
+    if LMod <> 0 then
+    begin
+      @LGetApiVersion := GetProcAddress(LMod, 'TulipFluentMotionVCL_GetApiVersion');
+      if Assigned(LGetApiVersion) and (LGetApiVersion >= REQUIRED_FLUENT_MOTION_API_VERSION) then
+        Exit(True);
+    end;
+  except
+    Result := False;
+  end;
+
+  LNotice :=
+    'TulipAwesomeIDE requires TulipFluentMotion-vcl v1.0.1 or newer.' + sLineBreak +
+    'Please update TulipFluentMotion-vcl, rebuild Packages\TulipFluentMotionVCL.dproj, and restart RAD Studio.';
+
+  if Supports(BorlandIDEServices, IOTAMessageServices, LMsgServices) then
+    LMsgServices.AddTitleMessage('[TulipAwesomeIDE] ' + StringReplace(LNotice, sLineBreak, ' ', [rfReplaceAll]));
+
+  TThread.ForceQueue(nil,
+    procedure
+    begin
+      MessageDlg(LNotice, mtWarning, [mbOK], 0);
+    end);
+end;
+
 procedure Register;
 begin
+  if not CheckFluentMotionRuntimeVersion then
+    Exit;
+
   RegisterPackageWizard(TTulipAwesomeIDEWizard.Create);
 end;
 
