@@ -32,7 +32,8 @@ requires
   vcl,
   designide,
   Skia.Package.RTL,
-  Skia.Package.VCL;
+  Skia.Package.VCL,
+  TulipFluentMotionVCL;
 
 contains
   Tulip.AwesomeIDE.Common in 'Tulip.AwesomeIDE.Common.pas',

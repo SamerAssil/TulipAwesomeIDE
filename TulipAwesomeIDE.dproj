@@ -176,6 +176,7 @@
         <DCCReference Include="designide.dcp"/>
         <DCCReference Include="Skia.Package.RTL.dcp"/>
         <DCCReference Include="Skia.Package.VCL.dcp"/>
+        <DCCReference Include="TulipFluentMotionVCL.dcp"/>
         <DCCReference Include="Tulip.AwesomeIDE.Common.pas"/>
         <DCCReference Include="Tulip.AwesomeIDE.SmoothCaret.pas"/>
         <DCCReference Include="Tulip.AwesomeIDE.OptionsFrame.pas">
